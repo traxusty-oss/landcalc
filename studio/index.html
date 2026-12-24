@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ভূমিপ্রো ভূমি পরিমাপ স্টুডিও</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+<header>
+  <strong>ভূমিপ্রো স্টুডিও</strong>
+  <select id="projects" aria-label="প্রকল্প খুলুন"><option value="new">+ নতুন প্রকল্প</option></select>
+  <select id="actions" aria-label="প্রকল্পের ফাইল"><option value="">ফাইল</option><option value="complete">সম্পূর্ণ এক্সপোর্ট</option><option value="light">হালকা এক্সপোর্ট</option><option value="import">ইমপোর্ট</option><option value="delete">প্রকল্প মুছুন</option></select>
+  <input id="importFile" type="file" multiple hidden>
+  <input id="name" aria-label="প্রকল্পের নাম" maxlength="80">
+  <button id="theme" title="থিম বদলান" aria-label="থিম বদলান">◐</button>
+  <button id="full" title="পুরো পর্দা" aria-label="পুরো পর্দা">⛶</button>
+  <button id="panelBtn" aria-controls="panel">তথ্য</button>
+</header>
+<nav aria-label="সরঞ্জাম">
+  <button id="tSel" title="বিন্দু বেছে টেনে সরান" data-tool="select">নির্বাচন</button>
+  <button id="tDraw" title="সীমানার বিন্দু বসান" data-tool="draw">আঁকুন</button>
+  <button id="tPan" title="নকশা টেনে সরান" data-tool="pan">সরান</button>
+  <button title="জানা দূরত্ব দিয়ে মাপ ঠিক করুন" data-tool="calib">ক্যালিব্রেশন</button>
+  <button id="close" title="সীমানা বন্ধ করুন">বন্ধ করুন</button>
+  <button id="del" title="বাছাই করা বিন্দু মুছুন">বিন্দু মুছুন</button>
+  <button id="new" title="আরেকটি জমি শুরু করুন">নতুন জমি</button>
+  <button id="undo" title="আগের অবস্থায় ফিরুন">পূর্বাবস্থা</button>
+  <button id="redo" title="ফিরিয়ে আনা কাজ আবার করুন">পুনরায়</button>
+  <button id="zin" title="বড় করে দেখুন">বড় করুন</button>
+  <button id="zout" title="ছোট করে দেখুন">ছোট করুন</button>
+  <button id="fit" title="পুরো নকশা পর্দায় আনুন">সব দেখুন</button>
+  <button id="grid" title="গ্রিড দেখান বা লুকান" aria-pressed="true">গ্রিড</button>
+</nav>
+<main><canvas id="map" tabindex="0" aria-label="নকশার কর্মক্ষেত্র। টেনে সরান, চাকা বা দুই আঙুলে ছোট-বড় করুন।"></canvas></main>
+<aside id="panel">
+  <h2>নকশা ও স্কেল</h2>
+  <button id="backupBtn">ব্যাকআপ ও পুনরুদ্ধার</button>
+  <button id="checkBtn">তথ্য যাচাই</button>
+  <button id="exportBtn">রিপোর্ট ও এক্সপোর্ট</button>
+  <button id="open">নকশা খুলুন (JPG, PNG, PDF)</button><input id="file" type="file" accept=".jpg,.jpeg,.png,.pdf,image/png,image/jpeg,application/pdf" hidden>
+  <p id="mapInfo"></p><p id="hash"></p>
+  <div class="row">
+    <button id="rotL" title="বাঁয়ে ৯০ ডিগ্রি ঘোরান">⟲ ৯০°</button><button id="rotR" title="ডানে ৯০ ডিগ্রি ঘোরান">⟳ ৯০°</button>
+    <button id="flipX" title="বাম-ডান উল্টান">বাম-ডান</button><button id="flipY" title="ওপর-নিচ উল্টান">ওপর-নিচ</button>
+    <button id="crop" title="নকশার একটি অংশ রাখুন">ছাঁটুন</button><button id="uncrop" title="ছাঁটাই বাতিল করুন">পুরো নকশা</button>
+    <button id="lock" title="পটভূমি পরিবর্তন বন্ধ বা চালু করুন">লক করুন</button><button id="visible" title="পটভূমি দেখান বা লুকান">নকশা লুকান</button>
+    <button id="removeMap" title="নকশাটি সরিয়ে ফেলুন">নকশা সরান</button>
+  </div>
+  <label>সূক্ষ্ম ঘূর্ণন (ডিগ্রি) <input id="angle" type="text" inputmode="text"></label>
+  <label>স্বচ্ছতা <input id="opacity" type="range" min="10" max="100" value="100"></label>
+  <label>নকশার স্কেল <select id="scale"></select></label>
+  <p id="scaleInfo"></p>
+  <h2>ক্যালিব্রেশন</h2>
+  <p><b id="calStatus" role="status"></b></p><p id="calNote"></p>
+  <h3>ক. জানা দূরত্ব</h3>
+  <div class="row"><button id="calAdd">রেফারেন্স যোগ করুন</button><button id="calCancel">বাতিল</button></div>
+  <div id="calEntry"><label>বাস্তব দূরত্ব (ফুট) <input id="calFeet" type="text" inputmode="decimal"></label><button id="calSave">সংরক্ষণ করুন</button></div>
+  <ul id="calList"></ul>
+  <p id="calDetail"></p>
+  <h3>খ. স্কেল ও ডিপিআই</h3>
+  <label>ছবি বা PDF-এর ডিপিআই <input id="dpi" type="text" inputmode="decimal"></label>
+  <p id="dpiWarn" class="warn"></p>
+  <label><input id="dpiOk" type="checkbox"> এই ডিপিআই আসল কাগজের স্ক্যানের, আমি নিশ্চিত</label>
+  <div class="row"><button id="dpiUse">স্কেল/ডিপিআই ব্যবহার করুন</button><button id="calReset">ক্যালিব্রেশন মুছুন</button><button id="calRedo">নতুন করে করুন</button></div>
+  <h2>পরিমাপ</h2>
+  <label>জমি <select id="parcel"></select></label>
+  <p id="count"></p><p id="state"></p>
+  <label>দৈর্ঘ্যের একক <select id="lengthUnit"><option value="inch">ইঞ্চি</option><option value="foot" selected>ফুট</option><option value="yard">গজ</option><option value="meter">মিটার</option><option value="kilometer">কিলোমিটার</option><option value="mile">মাইল</option></select></label>
+  <p>পরিসীমা: <b id="perimeter"></b></p>
+  <p class="warn" id="calWarn"></p>
+  <div class="row"><button id="parcelName">জমির নাম</button><button id="parcelCopy">জমি কপি</button><button id="parcelDelete">জমি মুছুন</button><button id="pointName">বিন্দুর নাম</button><button id="pointInsert">বাহুতে বিন্দু</button></div>
+  <h3>মাপরেখা ও টীকা</h3><div class="row"><button data-tool="mline">মাপরেখা</button><select id="lineMode" aria-label="রেখার ধরন"><option value="free">স্বাধীন</option><option value="bound">বিন্দু-সংযুক্ত</option></select><button data-tool="text">লেখা</button><button id="itemEdit">লেখা বদলান</button><button id="itemDel">রেখা/লেখা মুছুন</button></div><div id="lineList" class="row"></div>
+  <h3>স্তর</h3><div id="layers"></div>
+  <label>বিঘার হিসাব <select id="profile"><option value="standard720">A: ১৪,৪০০ বর্গফুট</option><option value="shotok33">B: ৩৩ ডেসিমেল (১৪,৩৭৪.৮ বর্গফুট)</option></select></label>
+  <table><tbody id="areas"></tbody></table>
+  <label>বিন্দু খুঁজুন <input id="search" placeholder="নম্বর বা নাম"></label><select id="searchParcel" aria-label="জমি অনুযায়ী খোঁজ"></select><div id="results" class="row"></div>
+  <table><thead><tr><th>বিন্দু</th><th>পরের বাহু</th><th>কোণ</th><th>স্থানাঙ্ক (নকশায়)</th></tr></thead><tbody id="rows"></tbody></table>
+  <p><button id="prev">আগের</button> <span id="pageInfo"></span> <button id="next">পরের</button></p>
+  <p class="warn">কাজ এই ব্রাউজারে সংরক্ষিত হয়। নিয়মিত সম্পূর্ণ এক্সপোর্ট করে কপি রাখুন।</p>
+</aside>
+<footer>
+  <span id="zoom"></span><span id="cursor"></span><span id="scaleNow"></span><span id="calNow"></span><span id="saveState" role="status"></span><span id="message" role="status"></span>
+</footer>
+<div id="alertBar" role="alert" hidden><p id="alertText"></p><div class="row" id="alertButtons"></div></div>
+<dialog id="boundDlg"><form method="dialog"><p id="boundText"></p><div class="row"><button value="free">স্বাধীন রেখা করুন</button><button value="delete">রেখা মুছুন</button><button value="cancel">বাতিল</button></div></form></dialog>
+<dialog id="backupDlg"><h2>ব্যাকআপ</h2><p id="usage"></p><p id="backupState" role="status"></p>
+<div id="backupList"></div><form method="dialog" class="row"><button type="button" id="backupNow">ব্যাকআপ তৈরি</button><button>বন্ধ করুন</button></form></dialog>
+<dialog id="exportDlg" aria-labelledby="exTitle">
+  <h2 id="exTitle">রিপোর্ট ও এক্সপোর্ট</h2>
+  <label>ফরম্যাট <select id="exFormat"><option value="pdf">PDF প্রতিবেদন</option><option value="print">প্রিন্ট</option><option value="png">PNG ছবি</option><option value="png-transparent">স্বচ্ছ PNG</option><option value="jpg">JPG/JPEG ছবি</option><option value="xlsx">XLSX স্প্রেডশিট</option><option value="csv">CSV</option><option value="json">সম্পূর্ণ JSON</option><option value="geojson">GeoJSON</option></select></label>
+  <div id="exPaged"><label>কাগজ (A4) <select id="exOrientation"><option value="portrait">লম্বালম্বি</option><option value="landscape">আড়াআড়ি</option></select></label></div>
+  <div id="exPicture"><label>আকার (বড় পাশ) <select id="exScale"><option value="1">১× (২০০০ পিক্সেল)</option><option value="2" selected>২× (৪০০০ পিক্সেল)</option><option value="3">৩× (৬০০০ পিক্সেল)</option><option value="4">৪× (৮০০০ পিক্সেল)</option></select></label>
+    <label id="exQualityRow">JPG মান <select id="exQuality"><option value="0.8">মাঝারি</option><option value="0.92" selected>ভালো</option><option value="1">সর্বোচ্চ</option></select></label></div>
+  <label id="exDrawingRow"><input id="exDrawing" type="checkbox" checked> পেছনের নকশার ছবি রাখুন</label>
+  <div id="exGeo">
+    <p class="warn">নকশার পিক্সেল অক্ষাংশ-দ্রাঘিমাংশ নয়। মাঠে জানা দুটি বিন্দুর আসল স্থানাঙ্ক (WGS 84) দিন। এগুলো প্রকল্পে সংরক্ষণ হয় না।</p>
+    <fieldset><legend>নিয়ন্ত্রণ বিন্দু ১</legend><label>জমি <select id="geoParcel1"></select></label><label>বিন্দুর ক্রম নম্বর <input id="geoPoint1" inputmode="numeric"></label><label>অক্ষাংশ <input id="geoLat1" inputmode="decimal"></label><label>দ্রাঘিমাংশ <input id="geoLon1" inputmode="decimal"></label></fieldset>
+    <fieldset><legend>নিয়ন্ত্রণ বিন্দু ২</legend><label>জমি <select id="geoParcel2"></select></label><label>বিন্দুর ক্রম নম্বর <input id="geoPoint2" inputmode="numeric"></label><label>অক্ষাংশ <input id="geoLat2" inputmode="decimal"></label><label>দ্রাঘিমাংশ <input id="geoLon2" inputmode="decimal"></label></fieldset>
+  </div>
+  <ul id="exChecks"></ul>
+  <progress id="exProgress" max="1" value="0" hidden></progress>
+  <p id="exState" role="status"></p>
+  <form method="dialog" class="row"><button type="button" id="exRun">ফাইল তৈরি করুন</button><button type="button" id="exCancel" hidden>বাতিল করুন</button><button>বন্ধ করুন</button></form>
+</dialog>
+<dialog id="pdfDlg" aria-labelledby="pdfTitle">
+  <h2 id="pdfTitle">PDF পৃষ্ঠা বাছাই</h2>
+  <canvas id="pdfPreview"></canvas>
+  <p id="pdfInfo"></p>
+  <div class="row"><button id="pdfPrev">আগের পৃষ্ঠা</button><input id="pdfPage" type="text" inputmode="decimal" aria-label="পৃষ্ঠা নম্বর"><button id="pdfNext">পরের পৃষ্ঠা</button></div>
+  <label>রেজল্যুশন <select id="pdfDpi"><option value="150">১৫০ ডিপিআই</option><option value="200" selected>২০০ ডিপিআই</option><option value="300">৩০০ ডিপিআই</option><option value="300" data-high="1">উচ্চ রেজল্যুশন (বেশি মেমরি লাগে)</option></select></label>
+  <div class="row"><button id="pdfOk">এই পৃষ্ঠা খুলুন</button><button id="pdfCancel">বাতিল</button></div>
+</dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
