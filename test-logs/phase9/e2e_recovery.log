@@ -1,0 +1,35 @@
+PASS [localhost] saved work leaves no snapshot
+PASS [localhost] test data has a line, an annotation and a locked layer
+PASS [localhost] tab crash after save: no prompt, work intact
+PASS [localhost] unsaved change has a snapshot
+PASS [localhost] a live tab's snapshot is not offered to another tab
+PASS [localhost] tab crash: prompt shown
+PASS [localhost] "later" keeps the snapshot
+PASS [localhost] restore: new copy, original unchanged, snapshot gone
+PASS [localhost] restored copy has unsaved parcel, line, annotation and lock
+PASS [localhost] undo/redo work on the restored copy
+PASS [localhost] discard removes only the snapshot
+PASS [localhost] reload while save is failing: prompt
+PASS [localhost] corrupted snapshot: marked, cannot be restored
+PASS [localhost] crash 80 ms after a change (before auto-save): prompt
+PASS [localhost] browser killed (SIGKILL): prompt
+PASS [localhost] never-saved drawing restored with the project
+PASS [localhost] no JavaScript errors
+PASS [studio.test] saved work leaves no snapshot
+PASS [studio.test] test data has a line, an annotation and a locked layer
+PASS [studio.test] tab crash after save: no prompt, work intact
+PASS [studio.test] unsaved change has a snapshot
+PASS [studio.test] a live tab's snapshot is not offered to another tab
+PASS [studio.test] tab crash: prompt shown
+PASS [studio.test] "later" keeps the snapshot
+PASS [studio.test] restore: new copy, original unchanged, snapshot gone
+PASS [studio.test] restored copy has unsaved parcel, line, annotation and lock
+PASS [studio.test] undo/redo work on the restored copy
+PASS [studio.test] discard removes only the snapshot
+PASS [studio.test] reload while save is failing: prompt
+PASS [studio.test] corrupted snapshot: marked, cannot be restored
+PASS [studio.test] crash 80 ms after a change (before auto-save): prompt
+PASS [studio.test] browser killed (SIGKILL): prompt
+PASS [studio.test] never-saved drawing restored with the project
+PASS [studio.test] no JavaScript errors
+FAILED 0

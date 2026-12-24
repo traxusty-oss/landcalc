@@ -1,0 +1,19 @@
+PASS desktop rename point
+PASS desktop rename undo/redo
+PASS desktop duplicate and insert
+PASS desktop original parcel unchanged
+PASS desktop delete only that parcel
+PASS desktop locked layer blocks edits
+PASS desktop hide boundary changes drawing only
+PASS desktop names persist after reload
+PASS desktop no errors, no sideways scroll
+PASS mobile rename point
+PASS mobile rename undo/redo
+PASS mobile duplicate and insert
+PASS mobile original parcel unchanged
+PASS mobile delete only that parcel
+PASS mobile locked layer blocks edits
+PASS mobile hide boundary changes drawing only
+PASS mobile names persist after reload
+PASS mobile no errors, no sideways scroll
+FAILED 0

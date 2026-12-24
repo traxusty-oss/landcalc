@@ -1,0 +1,16 @@
+PASS warning appears before the upgrade, database still v2
+PASS Escape does not start the upgrade
+PASS complete export from v2 before upgrade
+PASS upgraded to v3 with only the recovery store added
+PASS every project, file and backup is identical
+PASS integrity report after upgrade: nothing wrong
+PASS no second warning
+PASS new user: no warning
+PASS the pre-upgrade export imports
+PASS failed upgrade: still v2, all data identical, export still offered
+PASS retry succeeds, data identical
+PASS report: missing file and changed backup, with cause and fix
+PASS checking changes nothing
+PASS report downloads
+PASS no errors
+FAILED 0

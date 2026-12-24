@@ -1,0 +1,6 @@
+PASS large backup made and verified
+PASS restore: a second project, identical content and drawing
+PASS restore: original unchanged
+PASS complete export/import on a clean browser: identical
+PASS no errors
+FAILED 0

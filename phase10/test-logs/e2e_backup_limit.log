@@ -1,0 +1,33 @@
+PASS 1. first automatic backup is created
+PASS 2. ten automatic backups are kept
+PASS 3. after the 11th there are still 10
+PASS 4. exactly the oldest automatic backup was removed
+PASS 4b. survivors keep time, project, text and checksum
+PASS 3b. after 36 in total there are still 10
+PASS 5. manual backups are identical after all cleanup
+PASS 6. crash recovery snapshot is identical after all cleanup
+PASS 8. every checksum matches its text
+PASS 9/13. add fails after the delete was queued: reported, every old backup intact, nothing half done
+PASS 9/13. transaction aborted right after the delete: reported, every old backup intact, nothing half done
+PASS 9/13. delete itself fails: reported, every old backup intact, nothing half done
+PASS 9. a real IndexedDB error (duplicate key) rolls the deletion back
+PASS 13. the next backup works normally afterwards
+PASS 11. after a reload the count and every record are the same
+PASS 10. 24 simultaneous requests from two tabs: all succeed, 10 remain
+PASS 10b. simultaneous timed requests from two tabs make only one backup
+PASS app save: a new automatic backup appears, the oldest goes, 10 remain
+PASS 7. the restored backup survives 15 newer ones
+PASS 7b. only the restore time was added to it
+PASS 8b. the app verifies every listed backup
+PASS UI: states the fixed limit, has no limit option
+PASS at most 9 automatic backups can be marked
+PASS marked ones survive, one place keeps rotating
+PASS all 10 protected: nothing deleted, nothing added, limit holds
+PASS 13b. a new backup that fails verification removes no old one
+PASS 14. restored copy has identical geometry, lines and calibration
+PASS 14b. shown measurements are identical, original project still there
+PASS 12. migration changes and deletes no backup (15 old records)
+PASS 12b. first new automatic backup brings the old excess down to 10, newest old ones unchanged
+PASS 12c. old manual backup untouched, checksums still match
+PASS no page errors
+FAILED 0

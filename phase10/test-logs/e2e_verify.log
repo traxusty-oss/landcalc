@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/claude/work/studio/tests/e2e_verify.py", line 5, in <module>
+    ext, insecure = sys.argv[1], 'http' in sys.argv[2:]
+                    ~~~~~~~~^^^
+IndexError: list index out of range

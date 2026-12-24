@@ -1,0 +1,16 @@
+PASS line length recalculated
+PASS line unit
+PASS move line
+PASS text add and move
+PASS text edit and per-text size
+PASS point style changes drawing and is saved
+PASS locked layer: no delete
+PASS undo skips locked layer, keeps lock, undoes others
+PASS redo restores
+PASS delete and undo text
+PASS delete and undo line
+PASS search দাগ
+PASS search ১
+PASS reload keeps lines, texts, styles
+PASS no errors
+FAILED 0

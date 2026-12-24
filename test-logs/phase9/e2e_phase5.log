@@ -1,0 +1,23 @@
+PASS png reload
+PASS png complete export/import
+PASS complete wrong asset rejected, nothing changed
+PASS complete ID collision: new project, one blob
+PASS png light export/import
+PASS light wrong asset rejected, nothing changed
+PASS light missing asset rejected
+PASS light ID collision: new project, one blob
+PASS jpg reload
+PASS jpg complete export/import
+PASS jpg light export/import
+PASS pdf reload
+PASS pdf complete export/import
+PASS pdf light export/import
+PASS large.pdf reload
+PASS large.pdf complete export/import
+PASS large.pdf light export/import
+PASS rename + two-tab conflict
+PASS conflicting tab's unsaved work offered for recovery
+PASS schema 1 -> 2 with backup
+PASS quota warning, old data kept
+PASS delete
+FAILED: 0

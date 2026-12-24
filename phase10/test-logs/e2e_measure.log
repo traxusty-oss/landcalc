@@ -1,0 +1,14 @@
+PASS uncalibrated: no length or area, no pixel lengths 
+PASS inch: perimeter and sides follow 
+PASS yard: perimeter and sides follow 
+PASS meter: perimeter and sides follow 
+PASS kilometer: perimeter and sides follow 
+PASS mile: perimeter and sides follow 
+PASS all six units differ 
+PASS bigha profile changes rows and restores 
+PASS calibration scale change recalculates 
+PASS undo all, redo all: same measurements 
+PASS 1000 points (reload 0.2s, two unit changes 0.1s) 
+PASS 5000 points (reload 0.2s, two unit changes 0.1s) 
+PASS no JavaScript errors 
+FAILED 0

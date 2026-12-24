@@ -1,0 +1,14 @@
+PASS live preview before second tap
+PASS free and bound lines made
+PASS bound line follows moved point, free line does not
+PASS move undo/redo
+PASS rename keeps link
+PASS warning, cancel changes nothing
+PASS convert to free
+PASS undo restores point and link
+PASS delete with line
+PASS undo delete
+PASS parcel delete warns too
+PASS reload keeps both kinds
+PASS no errors
+FAILED 0

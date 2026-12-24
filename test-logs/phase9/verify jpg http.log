@@ -1,0 +1,52 @@
+PASS [jpg http] origin is non-secure, no crypto.subtle
+PASS [jpg http] known: independent recompute of perimeter and area
+PASS [jpg http] known: stored SHA-256 equals hashlib
+PASS [jpg http] known reload: panel text (area, perimeter, calibration, refs, DPI)
+PASS [jpg http] known reload: saved geometry, calibration, history
+PASS [jpg http] known reload: canvas pixels incl. reference lines
+PASS [jpg http] known reload: every undo/redo step
+PASS [jpg http] known complete import: panel text (area, perimeter, calibration, refs, DPI)
+PASS [jpg http] known complete import: saved geometry, calibration, history
+PASS [jpg http] known complete import: canvas pixels incl. reference lines
+PASS [jpg http] known complete import: every undo/redo step
+PASS [jpg http] known complete import: independent recompute of perimeter and area
+PASS [jpg http] known light import: panel text (area, perimeter, calibration, refs, DPI)
+PASS [jpg http] known light import: saved geometry, calibration, history
+PASS [jpg http] known light import: canvas pixels incl. reference lines
+PASS [jpg http] known light import: every undo/redo step
+PASS [jpg http] known light import: independent recompute of perimeter and area
+PASS [jpg http] dpi: independent recompute of perimeter and area
+PASS [jpg http] dpi: stored SHA-256 equals hashlib
+PASS [jpg http] dpi reload: panel text (area, perimeter, calibration, refs, DPI)
+PASS [jpg http] dpi reload: saved geometry, calibration, history
+PASS [jpg http] dpi reload: canvas pixels incl. reference lines
+PASS [jpg http] dpi reload: every undo/redo step
+PASS [jpg http] dpi complete import: panel text (area, perimeter, calibration, refs, DPI)
+PASS [jpg http] dpi complete import: saved geometry, calibration, history
+PASS [jpg http] dpi complete import: canvas pixels incl. reference lines
+PASS [jpg http] dpi complete import: every undo/redo step
+PASS [jpg http] dpi complete import: independent recompute of perimeter and area
+PASS [jpg http] dpi light import: panel text (area, perimeter, calibration, refs, DPI)
+PASS [jpg http] dpi light import: saved geometry, calibration, history
+PASS [jpg http] dpi light import: canvas pixels incl. reference lines
+PASS [jpg http] dpi light import: every undo/redo step
+PASS [jpg http] dpi light import: independent recompute of perimeter and area
+PASS [jpg http] reject complete: changed by one bit
+PASS [jpg http] reject complete: wrong asset
+PASS [jpg http] reject complete: asset missing
+PASS [jpg http] reject complete: declared hash altered
+PASS [jpg http] reject light: changed by one bit
+PASS [jpg http] reject light: wrong asset
+PASS [jpg http] reject light: asset missing
+PASS [jpg http] reject truncated JSON
+PASS [jpg http] storage failure in put during import: nothing partial
+PASS [jpg http] storage failure in add during import: nothing partial
+PASS [jpg http] existing project after all rejected imports: panel text (area, perimeter, calibration, refs, DPI)
+PASS [jpg http] existing project after all rejected imports: saved geometry, calibration, history
+PASS [jpg http] existing project after all rejected imports: canvas pixels incl. reference lines
+PASS [jpg http] self-crossing boundary was created
+PASS [jpg http] self-crossing project opens after reload
+PASS [jpg http] self-crossing complete export/import
+PASS [jpg http] self-crossing light export/import
+PASS [jpg http] no JavaScript errors
+TOTAL 51 FAILED 0

@@ -1,0 +1,14 @@
+PASS duplicate: new ids, rebound line, free line copied, original intact
+PASS one undo removes whole copy
+PASS redo brings it back
+PASS delete point + line: one undo restores both
+PASS locked measure layer: refused with reason
+PASS automatic backup exists
+PASS manual backup listed
+PASS quota failure: message, no partial backup
+PASS restore makes a new copy, original unchanged
+PASS corrupted backup marked, no restore button
+PASS delete backup
+PASS missing asset: backup not restorable
+PASS no errors
+FAILED 0

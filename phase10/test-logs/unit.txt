@@ -1,0 +1,622 @@
+
+> test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: honest results survive validation and JSON round trip
+ok 1 - honest results survive validation and JSON round trip
+  ---
+  duration_ms: 5.543683
+  type: 'test'
+  ...
+# Subtest: forged verified flag: inconsistent, single reference, scale-dpi
+ok 2 - forged verified flag: inconsistent, single reference, scale-dpi
+  ---
+  duration_ms: 2.487093
+  type: 'test'
+  ...
+# Subtest: wrong or missing errors, maxError and consistent
+ok 3 - wrong or missing errors, maxError and consistent
+  ---
+  duration_ms: 0.798903
+  type: 'test'
+  ...
+# Subtest: wrong references
+ok 4 - wrong references
+  ---
+  duration_ms: 0.741965
+  type: 'test'
+  ...
+# Subtest: a duplicated or reversed reference does not verify
+ok 5 - a duplicated or reversed reference does not verify
+  ---
+  duration_ms: 0.373626
+  type: 'test'
+  ...
+# Subtest: tolerance cannot be loosened by the caller
+ok 6 - tolerance cannot be loosened by the caller
+  ---
+  duration_ms: 0.155338
+  type: 'test'
+  ...
+# Subtest: forged calibration inside undo/redo history is refused on import and apply
+ok 7 - forged calibration inside undo/redo history is refused on import and apply
+  ---
+  duration_ms: 0.660274
+  type: 'test'
+  ...
+# Subtest: known distance: all six scales give identical lengths and area
+ok 8 - known distance: all six scales give identical lengths and area
+  ---
+  duration_ms: 2.038762
+  type: 'test'
+  ...
+# Subtest: scale-dpi: each of the six scales gives its own result
+ok 9 - scale-dpi: each of the six scales gives its own result
+  ---
+  duration_ms: 0.51639
+  type: 'test'
+  ...
+# Subtest: several references: least squares, per-reference error, verification
+ok 10 - several references: least squares, per-reference error, verification
+  ---
+  duration_ms: 0.692951
+  type: 'test'
+  ...
+# Subtest: cross-check of the two methods depends on the selected scale
+ok 11 - cross-check of the two methods depends on the selected scale
+  ---
+  duration_ms: 0.306707
+  type: 'test'
+  ...
+# Subtest: invalid input and tampered data are refused
+ok 12 - invalid input and tampered data are refused
+  ---
+  duration_ms: 3.835345
+  type: 'test'
+  ...
+# Subtest: rotation, flip and crop leave calibration, pixel points and results unchanged
+ok 13 - rotation, flip and crop leave calibration, pixel points and results unchanged
+  ---
+  duration_ms: 4.205513
+  type: 'test'
+  ...
+# Subtest: C1: bound line, point delete (delete), free line, locked measure layer reloads
+ok 14 - C1: bound line, point delete (delete), free line, locked measure layer reloads
+  ---
+  duration_ms: 22.432317
+  type: 'test'
+  ...
+# Subtest: C1: bound line, point delete (free), free line, locked measure layer reloads
+ok 15 - C1: bound line, point delete (free), free line, locked measure layer reloads
+  ---
+  duration_ms: 1.294033
+  type: 'test'
+  ...
+# Subtest: C1: undo behind a locked measure layer never removes points out of order
+ok 16 - C1: undo behind a locked measure layer never removes points out of order
+  ---
+  duration_ms: 6.435649
+  type: 'test'
+  ...
+# Subtest: a project saved by the old version in the C1 state opens with nothing changed
+ok 17 - a project saved by the old version in the C1 state opens with nothing changed
+  ---
+  duration_ms: 0.762454
+  type: 'test'
+  ...
+# Subtest: a history that does not match throws and leaves the project as it was
+ok 18 - a history that does not match throws and leaves the project as it was
+  ---
+  duration_ms: 0.834503
+  type: 'test'
+  ...
+# Subtest: broken line reference: repaired without loss, original text untouched
+ok 19 - broken line reference: repaired without loss, original text untouched
+  ---
+  duration_ms: 1.57993
+  type: 'test'
+  ...
+# Subtest: invalid layer state: repaired without loss
+ok 20 - invalid layer state: repaired without loss
+  ---
+  duration_ms: 1.244804
+  type: 'test'
+  ...
+# Subtest: broken history: geometry kept, history dropped, and it is reported as lossy
+ok 21 - broken history: geometry kept, history dropped, and it is reported as lossy
+  ---
+  duration_ms: 0.635322
+  type: 'test'
+  ...
+# Subtest: invalid point and calibration: dropped only as a lossy repair; unreadable text cannot be repaired
+ok 22 - invalid point and calibration: dropped only as a lossy repair; unreadable text cannot be repaired
+  ---
+  duration_ms: 1.126063
+  type: 'test'
+  ...
+# Subtest: calibration that does not fit the drawing: dropped by a lossy repair
+ok 23 - calibration that does not fit the drawing: dropped by a lossy repair
+  ---
+  duration_ms: 1.984097
+  type: 'test'
+  ...
+# Subtest: M2: patched line and text values in the history are validated
+ok 24 - M2: patched line and text values in the history are validated
+  ---
+  duration_ms: 0.868657
+  type: 'test'
+  ...
+# Subtest: drawing removal is undoable, keeps calibration, survives reload, and waits for points
+ok 25 - drawing removal is undoable, keeps calibration, survives reload, and waits for points
+  ---
+  duration_ms: 0.819828
+  type: 'test'
+  ...
+# Subtest: export leaves out history that needs a drawing which is not in the file
+ok 26 - export leaves out history that needs a drawing which is not in the file
+  ---
+  duration_ms: 1.392903
+  type: 'test'
+  ...
+# Subtest: automatic backup limit is fixed at 10: only the oldest unprotected ones make room
+ok 27 - automatic backup limit is fixed at 10: only the oldest unprotected ones make room
+  ---
+  duration_ms: 0.46679
+  type: 'test'
+  ...
+# Subtest: random editing with locks, undo and redo always reloads (600 runs of 120 steps)
+ok 28 - random editing with locks, undo and redo always reloads (600 runs of 120 steps)
+  ---
+  duration_ms: 12813.377188
+  type: 'test'
+  ...
+# Subtest: add, close, move, remove and undo
+ok 29 - add, close, move, remove and undo
+  ---
+  duration_ms: 16.853148
+  type: 'test'
+  ...
+# Subtest: crossing boundary cannot be closed
+ok 30 - crossing boundary cannot be closed
+  ---
+  duration_ms: 0.806257
+  type: 'test'
+  ...
+# Subtest: tap closes only when clearly on the first point
+ok 31 - tap closes only when clearly on the first point
+  ---
+  duration_ms: 0.181767
+  type: 'test'
+  ...
+# Subtest: hit testing and Bengali point search
+ok 32 - hit testing and Bengali point search
+  ---
+  duration_ms: 0.2968
+  type: 'test'
+  ...
+# Subtest: report: concave area, reflex angle, perimeter, open parcel
+ok 33 - report: concave area, reflex angle, perimeter, open parcel
+  ---
+  duration_ms: 19.225689
+  type: 'test'
+  ...
+# Subtest: report: selected unit; nothing real without calibration
+ok 34 - report: selected unit; nothing real without calibration
+  ---
+  duration_ms: 1.794767
+  type: 'test'
+  ...
+# Subtest: preflight: empty project stops, missing drawing warns
+ok 35 - preflight: empty project stops, missing drawing warns
+  ---
+  duration_ms: 0.796653
+  type: 'test'
+  ...
+# Subtest: csv: Bangla, quotes, newlines, formula guard, negative numbers kept
+ok 36 - csv: Bangla, quotes, newlines, formula guard, negative numbers kept
+  ---
+  duration_ms: 2.984752
+  type: 'test'
+  ...
+# Subtest: zip: round trip, CRC check, damaged data refused
+ok 37 - zip: round trip, CRC check, damaged data refused
+  ---
+  duration_ms: 56.57707
+  type: 'test'
+  ...
+# Subtest: xlsx: one sheet per parcel, safe unique names, verified
+ok 38 - xlsx: one sheet per parcel, safe unique names, verified
+  ---
+  duration_ms: 45.041758
+  type: 'test'
+  ...
+# Subtest: geojson: needs real control points; transform round trips
+ok 39 - geojson: needs real control points; transform round trips
+  ---
+  duration_ms: 5.496747
+  type: 'test'
+  ...
+# Subtest: json: complete project is read back the same; missing drawing refused
+ok 40 - json: complete project is read back the same; missing drawing refused
+  ---
+  duration_ms: 2.385948
+  type: 'test'
+  ...
+# Subtest: pdf writer: valid cross references; wrong page count refused
+ok 41 - pdf writer: valid cross references; wrong page count refused
+  ---
+  duration_ms: 1.96318
+  type: 'test'
+  ...
+# Subtest: abort: a cancelled export produces nothing
+ok 42 - abort: a cancelled export produces nothing
+  ---
+  duration_ms: 1.683156
+  type: 'test'
+  ...
+# Subtest: 3-4-5 triangle: sides, perimeter, area, angles
+ok 43 - 3-4-5 triangle: sides, perimeter, area, angles
+  ---
+  duration_ms: 3.216919
+  type: 'test'
+  ...
+# Subtest: concave L shape, both directions
+ok 44 - concave L shape, both directions
+  ---
+  duration_ms: 0.924642
+  type: 'test'
+  ...
+# Subtest: regular 3-gon matches formulas
+ok 45 - regular 3-gon matches formulas
+  ---
+  duration_ms: 0.32382
+  type: 'test'
+  ...
+# Subtest: regular 4-gon matches formulas
+ok 46 - regular 4-gon matches formulas
+  ---
+  duration_ms: 0.230921
+  type: 'test'
+  ...
+# Subtest: regular 10-gon matches formulas
+ok 47 - regular 10-gon matches formulas
+  ---
+  duration_ms: 0.219733
+  type: 'test'
+  ...
+# Subtest: regular 100-gon matches formulas
+ok 48 - regular 100-gon matches formulas
+  ---
+  duration_ms: 1.608408
+  type: 'test'
+  ...
+# Subtest: regular 500-gon matches formulas
+ok 49 - regular 500-gon matches formulas
+  ---
+  duration_ms: 2.550393
+  type: 'test'
+  ...
+# Subtest: regular 1000-gon matches formulas
+ok 50 - regular 1000-gon matches formulas
+  ---
+  duration_ms: 13.721269
+  type: 'test'
+  ...
+# Subtest: regular 1001-gon matches formulas
+ok 51 - regular 1001-gon matches formulas
+  ---
+  duration_ms: 16.433752
+  type: 'test'
+  ...
+# Subtest: regular 5000-gon matches formulas
+ok 52 - regular 5000-gon matches formulas
+  ---
+  duration_ms: 34.299066
+  type: 'test'
+  ...
+# Subtest: irregular 1200-point star
+ok 53 - irregular 1200-point star
+  ---
+  duration_ms: 29.598621
+  type: 'test'
+  ...
+# Subtest: invalid polygons are rejected with a reason
+ok 54 - invalid polygons are rejected with a reason
+  ---
+  duration_ms: 3.388127
+  type: 'test'
+  ...
+# Subtest: one crossing hidden among 1000 points is found
+ok 55 - one crossing hidden among 1000 points is found
+  ---
+  duration_ms: 0.870615
+  type: 'test'
+  ...
+# Subtest: straight-line vertex is allowed (180°)
+ok 56 - straight-line vertex is allowed (180°)
+  ---
+  duration_ms: 0.133795
+  type: 'test'
+  ...
+# Subtest: near-degenerate at large coordinates stays exact
+ok 57 - near-degenerate at large coordinates stays exact
+  ---
+  duration_ms: 0.100855
+  type: 'test'
+  ...
+# Subtest: non-finite coordinates throw
+ok 58 - non-finite coordinates throw
+  ---
+  duration_ms: 0.303604
+  type: 'test'
+  ...
+# Subtest: a history made by real commands still imports
+ok 59 - a history made by real commands still imports
+  ---
+  duration_ms: 4.580803
+  type: 'test'
+  ...
+# Subtest: broken paper DPI, layers, parcels and history are refused
+ok 60 - broken paper DPI, layers, parcels and history are refused
+  ---
+  duration_ms: 1.067597
+  type: 'test'
+  ...
+# Subtest: every rotation and flip is reversible and keeps lengths (aspect ratio)
+ok 61 - every rotation and flip is reversible and keeps lengths (aspect ratio)
+  ---
+  duration_ms: 1.491332
+  type: 'test'
+  ...
+# Subtest: crop is clamped to the image and rejects tiny areas
+ok 62 - crop is clamped to the image and rejects tiny areas
+  ---
+  duration_ms: 0.821151
+  type: 'test'
+  ...
+# Subtest: header parsing: PNG and JPEG size and DPI
+ok 63 - header parsing: PNG and JPEG size and DPI
+  ---
+  duration_ms: 0.471526
+  type: 'test'
+  ...
+# Subtest: PDF render resolution stays inside the pixel budget
+ok 64 - PDF render resolution stays inside the pixel budget
+  ---
+  duration_ms: 0.146791
+  type: 'test'
+  ...
+# Subtest: map view survives JSON round trip, undo works, bad data is refused
+ok 65 - map view survives JSON round trip, undo works, bad data is refused
+  ---
+  duration_ms: 5.264082
+  type: 'test'
+  ...
+# Subtest: undo skips a locked layer and lock commands
+ok 66 - undo skips a locked layer and lock commands
+  ---
+  duration_ms: 3.383132
+  type: 'test'
+  ...
+# Subtest: undo never leaves a bound line without its point
+ok 67 - undo never leaves a bound line without its point
+  ---
+  duration_ms: 0.793959
+  type: 'test'
+  ...
+# Subtest: concave L: area, perimeter, one reflex angle
+ok 68 - concave L: area, perimeter, one reflex angle
+  ---
+  duration_ms: 1.690505
+  type: 'test'
+  ...
+# Subtest: invalid shapes have distinct reasons
+ok 69 - invalid shapes have distinct reasons
+  ---
+  duration_ms: 0.367598
+  type: 'test'
+  ...
+# Subtest: every unit and both bigha profiles
+ok 70 - every unit and both bigha profiles
+  ---
+  duration_ms: 2.450071
+  type: 'test'
+  ...
+# Subtest: 1000 and 5000 points stay accurate and quick
+ok 71 - 1000 and 5000 points stay accurate and quick
+  ---
+  duration_ms: 47.00648
+  type: 'test'
+  ...
+# Subtest: concave L-shape: area, perimeter, one reflex angle
+ok 72 - concave L-shape: area, perimeter, one reflex angle
+  ---
+  duration_ms: 1.763466
+  type: 'test'
+  ...
+# Subtest: self-intersection gives no area
+ok 73 - self-intersection gives no area
+  ---
+  duration_ms: 0.299735
+  type: 'test'
+  ...
+# Subtest: area units and both bigha profiles
+ok 74 - area units and both bigha profiles
+  ---
+  duration_ms: 0.282418
+  type: 'test'
+  ...
+# Subtest: 5000-point polygon
+ok 75 - 5000-point polygon
+  ---
+  duration_ms: 48.713433
+  type: 'test'
+  ...
+# Subtest: 1000 points: undo all then redo all restores exactly
+ok 76 - 1000 points: undo all then redo all restores exactly
+  ---
+  duration_ms: 28.233128
+  type: 'test'
+  ...
+# Subtest: every command type reverses
+ok 77 - every command type reverses
+  ---
+  duration_ms: 5.813156
+  type: 'test'
+  ...
+# Subtest: editing one parcel leaves others untouched; new action clears redo
+ok 78 - editing one parcel leaves others untouched; new action clears redo
+  ---
+  duration_ms: 0.309198
+  type: 'test'
+  ...
+# Subtest: bad command changes nothing
+ok 79 - bad command changes nothing
+  ---
+  duration_ms: 0.479838
+  type: 'test'
+  ...
+# Subtest: JSON round trip and rejection of corrupt data
+ok 80 - JSON round trip and rejection of corrupt data
+  ---
+  duration_ms: 52.628761
+  type: 'test'
+  ...
+# (node:17283) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: auto-save is not starved by continuous editing
+ok 81 - auto-save is not starved by continuous editing
+  ---
+  duration_ms: 4.635361
+  type: 'test'
+  ...
+# Subtest: a single change is still saved after the short delay
+ok 82 - a single change is still saved after the short delay
+  ---
+  duration_ms: 0.91382
+  type: 'test'
+  ...
+# Subtest: streamed complete export has the same bytes as the old single-string export
+ok 83 - streamed complete export has the same bytes as the old single-string export
+  ---
+  duration_ms: 959.758204
+  type: 'test'
+  ...
+# Subtest: broken complete files are refused
+ok 84 - broken complete files are refused
+  ---
+  duration_ms: 0.852605
+  type: 'test'
+  ...
+# Subtest: integrity check names duplicate ids, broken links and leaves data alone
+ok 85 - integrity check names duplicate ids, broken links and leaves data alone
+  ---
+  duration_ms: 18.205429
+  type: 'test'
+  ...
+# Subtest: exactly six scales; each 1 inch square converts correctly
+ok 86 - exactly six scales; each 1 inch square converts correctly
+  ---
+  duration_ms: 3.083665
+  type: 'test'
+  ...
+# Subtest: unit conversions
+ok 87 - unit conversions
+  ---
+  duration_ms: 0.286229
+  type: 'test'
+  ...
+# Subtest: Bengali labels
+ok 88 - Bengali labels
+  ---
+  duration_ms: 13.464901
+  type: 'test'
+  ...
+# Subtest: no real values without calibration; no area while open
+ok 89 - no real values without calibration; no area while open
+  ---
+  duration_ms: 0.286403
+  type: 'test'
+  ...
+# Subtest: sha256 matches node
+ok 90 - sha256 matches node
+  ---
+  duration_ms: 63.50194
+  type: 'test'
+  ...
+# Subtest: change during a write is saved, failure stays dirty
+ok 91 - change during a write is saved, failure stays dirty
+  ---
+  duration_ms: 1.245992
+  type: 'test'
+  ...
+# Subtest: schema 1 migrates without touching the original; future schema is refused
+ok 92 - schema 1 migrates without touching the original; future schema is refused
+  ---
+  duration_ms: 3.737439
+  type: 'test'
+  ...
+# Subtest: import rejects corrupted text and bad coordinates; a crossed boundary loads with no area
+ok 93 - import rejects corrupted text and bad coordinates; a crossed boundary loads with no area
+  ---
+  duration_ms: 2.015061
+  type: 'test'
+  ...
+# Subtest: pairwise symmetric difference: below, equal, above 1%
+ok 94 - pairwise symmetric difference: below, equal, above 1%
+  ---
+  duration_ms: 1.452807
+  type: 'test'
+  ...
+# Subtest: 100 pixel minimum
+ok 95 - 100 pixel minimum
+  ---
+  duration_ms: 0.45105
+  type: 'test'
+  ...
+# Subtest: same, reversed, near-same line and 30 degree rule
+ok 96 - same, reversed, near-same line and 30 degree rule
+  ---
+  duration_ms: 0.570724
+  type: 'test'
+  ...
+# Subtest: Bengali and English digits
+ok 97 - Bengali and English digits
+  ---
+  duration_ms: 1.020525
+  type: 'test'
+  ...
+# Subtest: old verified record that fails the new rules is refused with a reason; input is untouched
+ok 98 - old verified record that fails the new rules is refused with a reason; input is untouched
+  ---
+  duration_ms: 3.336471
+  type: 'test'
+  ...
+# Subtest: import tampering: profile, bounds, scale and profile history
+ok 99 - import tampering: profile, bounds, scale and profile history
+  ---
+  duration_ms: 2.834096
+  type: 'test'
+  ...
+# Subtest: profile undo and redo
+ok 100 - profile undo and redo
+  ---
+  duration_ms: 0.715325
+  type: 'test'
+  ...
+# Subtest: zoom keeps the point under the pointer fixed, within limits
+ok 101 - zoom keeps the point under the pointer fixed, within limits
+  ---
+  duration_ms: 1.369152
+  type: 'test'
+  ...
+1..101
+# tests 101
+# suites 0
+# pass 101
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15588.170106

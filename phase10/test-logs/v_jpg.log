@@ -1,0 +1,52 @@
+PASS [jpg] known: independent recompute of perimeter and area
+PASS [jpg] known: stored SHA-256 equals hashlib
+PASS [jpg] known reload: panel text (area, perimeter, calibration, refs, DPI)
+PASS [jpg] known reload: saved geometry, calibration, history
+PASS [jpg] known reload: canvas pixels incl. reference lines
+PASS [jpg] known reload: every undo/redo step
+PASS [jpg] known complete import: panel text (area, perimeter, calibration, refs, DPI)
+PASS [jpg] known complete import: saved geometry, calibration, history
+PASS [jpg] known complete import: canvas pixels incl. reference lines
+PASS [jpg] known complete import: every undo/redo step
+PASS [jpg] known complete import: independent recompute of perimeter and area
+PASS [jpg] known light import: panel text (area, perimeter, calibration, refs, DPI)
+PASS [jpg] known light import: saved geometry, calibration, history
+PASS [jpg] known light import: canvas pixels incl. reference lines
+PASS [jpg] known light import: every undo/redo step
+PASS [jpg] known light import: independent recompute of perimeter and area
+PASS [jpg] dpi: independent recompute of perimeter and area
+PASS [jpg] dpi: stored SHA-256 equals hashlib
+PASS [jpg] dpi reload: panel text (area, perimeter, calibration, refs, DPI)
+PASS [jpg] dpi reload: saved geometry, calibration, history
+PASS [jpg] dpi reload: canvas pixels incl. reference lines
+PASS [jpg] dpi reload: every undo/redo step
+PASS [jpg] dpi complete import: panel text (area, perimeter, calibration, refs, DPI)
+PASS [jpg] dpi complete import: saved geometry, calibration, history
+PASS [jpg] dpi complete import: canvas pixels incl. reference lines
+PASS [jpg] dpi complete import: every undo/redo step
+PASS [jpg] dpi complete import: independent recompute of perimeter and area
+PASS [jpg] dpi light import: panel text (area, perimeter, calibration, refs, DPI)
+PASS [jpg] dpi light import: saved geometry, calibration, history
+PASS [jpg] dpi light import: canvas pixels incl. reference lines
+PASS [jpg] dpi light import: every undo/redo step
+PASS [jpg] dpi light import: independent recompute of perimeter and area
+PASS [jpg] reject complete: changed by one bit
+PASS [jpg] reject complete: wrong asset
+PASS [jpg] reject complete: asset missing
+PASS [jpg] reject complete: declared hash altered
+PASS [jpg] reject light: changed by one bit
+PASS [jpg] reject light: wrong asset
+PASS [jpg] reject light: asset missing
+PASS [jpg] reject truncated JSON
+PASS [jpg] storage failure in put during import: nothing partial
+PASS [jpg] storage failure in add during import: nothing partial
+PASS [jpg] existing project after all rejected imports: panel text (area, perimeter, calibration, refs, DPI)
+PASS [jpg] existing project after all rejected imports: saved geometry, calibration, history
+PASS [jpg] existing project after all rejected imports: canvas pixels incl. reference lines
+PASS [jpg] self-crossing boundary was created
+PASS [jpg] self-crossing project opens after reload
+PASS [jpg] self-crossing complete export/import
+PASS [jpg] self-crossing light export/import
+PASS [jpg] no JavaScript errors
+TOTAL 50 FAILED 0
+rc=0

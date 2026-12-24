@@ -1,0 +1,10 @@
+file 97.9 MiB
+PASS import and auto-save: 1.7s, peak 555 MiB
+PASS reload: 1.6s, peak 897 MiB
+PASS complete export: 7.0s, peak 1183 MiB
+PASS light export: 4.9s, peak 1046 MiB
+PASS complete import: 5.0s, peak 1502 MiB
+PASS light import: 3.1s, peak 1345 MiB
+PASS one-bit change rejected: 0.8s, peak 1193 MiB
+PASS 101 MiB file refused: 0.1s, peak 0 MiB
+FAILED 0

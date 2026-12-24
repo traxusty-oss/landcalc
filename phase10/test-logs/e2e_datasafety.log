@@ -1,0 +1,37 @@
+PASS C1 (রেখা মুছুন): reopens after reload
+PASS C1 (রেখা মুছুন): Undo behind the lock keeps every point
+PASS C1 (স্বাধীন রেখা করুন): reopens after reload
+PASS C1 (স্বাধীন রেখা করুন): Undo behind the lock keeps every point
+PASS remove drawing: asks and names the calibration
+PASS remove drawing: Cancel changes nothing
+PASS remove drawing: OK removes it
+PASS remove drawing: Undo after reload restores drawing and calibration
+PASS remove drawing: Redo removes again
+PASS remove drawing: restored project reopens
+PASS replace drawing: Cancel keeps the old one
+PASS replace drawing: OK replaces
+PASS replace drawing: Undo brings back drawing and calibration
+PASS broken project: banner, Bangla reason
+PASS broken project: editing is off
+PASS broken project: never says saved
+PASS broken project: stored data untouched
+PASS broken project: its backups can be reached, read and restore only
+PASS broken project: repair makes a new copy, original kept as it was
+PASS broken reference: opens repaired
+PASS broken reference: original text kept as a marked backup
+PASS corrupted record: the good project still opens
+PASS corrupted record: blocked with a way to download it
+PASS corrupted record: unrepairable is said so
+PASS unsaved change is not shown as saved
+PASS save failure: clear Bangla warning
+PASS save failure: emergency copy downloads
+PASS save failure: retry saves and clears the warning
+PASS no configurable limit or bulk cleanup control
+PASS marked backup cannot be deleted directly
+PASS single delete asks and Cancel keeps it
+PASS M1 (boundary hidden): no point or parcel is added, reason shown
+PASS M1 (boundary shown again): adding works
+PASS M1 (points hidden): no point or parcel is added, reason shown
+PASS M1 (points shown again): adding works
+PASS no page errors
+FAILED 0
