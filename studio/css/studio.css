@@ -1,0 +1,86 @@
+:root{--bg:#eef2f7;--surface:#fff;--ink:#12223a;--line:#cbd5e3;--bar:#0f2a4a;--accent:#0d7a4e;--grid:#dde4ee;--axis:#0d7a4e;--warn:#8a5300;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--surface:#131e31;--ink:#e6edf7;--line:#2a3a55;--bar:#091a30;--accent:#2fbf82;--grid:#1a2740;--axis:#2fbf82;--warn:#f2bd62;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1220;--surface:#131e31;--ink:#e6edf7;--line:#2a3a55;--bar:#091a30;--accent:#2fbf82;--grid:#1a2740;--axis:#2fbf82;--warn:#f2bd62;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:grid;grid:"top top top" auto "tools map panel" minmax(0,1fr) "foot foot foot" auto / 104px minmax(0,1fr) 300px;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body.nopanel{grid-template-columns:104px minmax(0,1fr) 0}
+body.nopanel aside{display:none}
+header{grid-area:top;display:flex;gap:8px;align-items:center;padding:8px 12px;background:var(--bar);color:#fff}
+header input{flex:1;min-width:0;max-width:3104px}
+header #theme{margin-left:auto}
+button,input,select{font:inherit;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:4px 10px}
+button{min-width:40px;cursor:pointer;transition:background .15s}
+button:hover:enabled{border-color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+nav{grid-area:tools;display:flex;flex-direction:column;gap:8px;padding:9px;background:var(--surface);border-right:1px solid var(--line)}
+main{grid-area:map;min-height:0;position:relative}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+aside{grid-area:panel;overflow:auto;padding:4px 16px 16px;background:var(--surface);border-left:1px solid var(--line)}
+aside h2{font-size:1rem;border-bottom:1px solid var(--line)}
+aside select{width:100%}
+.warn{color:var(--warn)}
+footer{grid-area:foot;display:flex;flex-wrap:wrap;gap:2px 18px;padding:6px 12px;background:var(--surface);border-top:1px solid var(--line);font-size:13px}
+@media (max-width:720px){
+  body,body.nopanel{grid:"top" auto "map" minmax(0,1fr) "panel" auto "tools" auto "foot" auto / minmax(0,1fr)}
+  header strong{display:none}
+  nav{flex-direction:row;justify-content:space-around;border-right:0;border-top:1px solid var(--line)}
+  aside{max-height:40vh;border-left:0;border-top:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+nav{overflow:auto;gap:6px}
+nav button{flex:none;font-size:13px}
+[aria-pressed="true"]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+canvas[data-cursor="draw"]{cursor:crosshair}
+canvas[data-cursor="select"]{cursor:default}
+aside label{display:block;margin:6px 0}
+aside input:not([type=range]),aside select,#open{width:100%}
+aside input[type=range]{width:100%}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{border-bottom:1px solid var(--line);padding:2px;text-align:left}
+tr.picked{background:var(--grid)}
+#message{font-weight:600;color:var(--warn)}
+@media (max-width:720px){nav{justify-content:flex-start}}
+canvas#map[data-cursor="crop"]{cursor:crosshair}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.row button{flex:1 1 40%;font-size:13px}
+#hash{font-size:12px;overflow-wrap:anywhere}
+dialog{width:min(420px,94vw);border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+dialog canvas{position:static;display:block;width:auto;height:auto;max-width:100%;max-height:40vh;margin:auto;cursor:default}
+dialog label{display:block}
+dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+#pdfPage{width:80px}
+#calList{padding-left:18px}
+#calList li.bad{color:#dc2626;font-weight:600}
+#calList input{width:90px}
+#calList button{font-size:12px}
+canvas#map[data-cursor="calib"]{cursor:crosshair}
+[hidden]{display:none!important}
+#dpiOk{width:auto!important;min-height:0}
+#calDetail{font-size:13px;white-space:pre-line}
+header #projects{max-width:9em}header #actions{max-width:6em}
+@media (max-width:720px){header{flex-wrap:wrap;gap:4px;padding:4px 8px}header input{flex:1 1 6em}header #projects,header #actions{order:1;flex:1;max-width:none;min-width:0}}
+#alertBar{position:fixed;z-index:5;left:8px;right:8px;bottom:56px;max-height:45vh;overflow:auto;margin:auto;max-width:560px;padding:8px 14px;background:var(--surface);color:var(--ink);border:2px solid #dc2626;border-radius:12px;box-shadow:0 6px 24px #0006}
+#alertText{margin:4px 0;font-weight:600;white-space:pre-line}
+[inert]{opacity:.55}
+/* Phase 9: export dialog and print preview */
+#exportDlg{max-height:92vh}
+#exportDlg select,#exportDlg input:not([type=checkbox]),#exportDlg progress{width:100%}
+#exportDlg fieldset{border:1px solid var(--line);border-radius:8px;margin:8px 0}
+#exChecks{padding-left:18px}
+#exChecks li.bad{color:#dc2626;font-weight:600}
+#printView{position:fixed;inset:0;z-index:20;overflow:auto;background:#6b7280;text-align:center}
+#printView img{display:block;width:min(794px,96%);height:auto;margin:12px auto;background:#fff;box-shadow:0 2px 12px #0006}
+#printView.landscape img{width:min(1123px,96%)}
+.printBar{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:8px;background:var(--surface);color:var(--ink)}
+@media print{
+  body.printing{display:block;height:auto;padding:0;background:#fff}
+  body.printing>:not(#printView){display:none!important}
+  html:has(body.printing){height:auto}
+  #printView{position:static;overflow:visible;background:#fff}
+  #printView img,#printView.landscape img{width:100%;height:auto;max-height:100vh;object-fit:contain;margin:0;box-shadow:none;break-after:page;break-inside:avoid}
+  #printView img:last-child{break-after:auto}
+  .printBar{display:none}
+}
